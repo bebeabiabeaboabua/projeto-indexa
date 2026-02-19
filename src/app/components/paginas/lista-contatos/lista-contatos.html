@@ -1,0 +1,46 @@
+
+<app-conteiner>
+
+
+  <app-cabecalho></app-cabecalho>
+
+
+
+  <input
+    type="search"
+    [(ngModel)]="filtroPorTexto"
+    placeholder="Digite para buscar"
+  />
+
+  <section class="adicionar-contato">
+    <button routerLink="/formulario">
+      <img src="/assets/plus.png" alt="">
+      <span>Adicionar Contato</span>
+    </button>
+  </section>
+
+
+  @if (!temAlgumResultado()) {
+    <p class="erro">
+      Nenhum contato foi encontrado
+    </p>
+  } @else {
+    @for (letra of alfabeto; track letra) {
+      @if (temResultadosNaLetra(letra)) {
+        <app-separador>{{ letra }}</app-separador>
+
+        @for (contato of filtrarPorLetra(letra); track contato.id) {
+          <app-contato
+          [id]="contato.id"
+          [nome]="contato.nome"
+          [telefone]="contato.telefone"
+          [email]="contato.email"
+          [aniversario]="contato.aniversario"
+          [redes]="contato.redes"
+          ></app-contato>
+
+        }
+      }
+    }
+  }
+</app-conteiner>

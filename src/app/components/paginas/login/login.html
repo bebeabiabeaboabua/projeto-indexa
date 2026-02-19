@@ -1,0 +1,82 @@
+<app-conteiner>
+  <header>
+
+    <section class="cabecalho-link">
+    <img src="/assets/logo.png" alt="logo" class="logo">
+    </section>
+    <section class="cabecalho-contato">
+    <img src="/assets/perfil-contato.png" alt="" class="perfil">
+    </section>
+    <h1 class="titulo">
+      Acessar conta
+    </h1>
+  </header>
+
+  <app-separador></app-separador>
+  <section class="conteiner">
+
+  <form [formGroup]="loginForm" (ngSubmit)="entrar()">
+
+    <section class="input">
+
+    <label for="email">
+      <img src="/assets/mail.png" alt=""> Email</label>
+          <div class="input-group">
+  <img src="/assets/mail.png" class="icon">
+  <input type="email" formControlName="email" placeholder="Email">
+</div>
+
+          @if(loginForm.get('email')?.errors?.['required'] && loginForm.get('email')?.touched){
+          <div class="mensagem-erro">
+            Campo obrigatório
+          </div>
+        }
+          @if(loginForm.get('email')?.errors?.['email'] && loginForm.get('email')?.touched){
+          <div class="mensagem-erro">
+            Email inválido
+          </div>
+        }
+          <label for="senha">
+            <img src="/assets/lock-closed.png" alt=""> Senha</label>
+       <div class="input-group">
+          <img src="/assets/lock-closed.png" class="icon">
+
+  <input
+    [type]="mostrarSenha ? 'text' : 'password'"
+    formControlName="senha"
+    placeholder="Senha">
+
+  <button
+    type="button"
+    class="toggle-btn"
+    (click)="toggleSenha()">
+    {{ mostrarSenha ? "0.0" : ">.<" }}
+  </button>
+</div>
+
+           @if (loginForm.get('senha')?.errors?.['required'] && loginForm.get('senha')?.touched) {
+    <div class="mensagem-erro">Campo obrigatório</div>
+  }
+  </section>
+
+
+      <label class="lembrarMe">
+        <input type="checkbox" formControlName="lembrarMe">
+        Lembrar meu login
+      </label>
+
+      <section class="botoes">
+        <button class="botao-entrar" type="submit" [disabled]="carregando">
+    @if (carregando) { Entrando... } @else { Entrar }
+  </button>
+     </section>
+  @if (mensagemErro) {
+    <div class="mensagem-erro">{{ mensagemErro }}</div>
+  }
+
+      <button type="button" class="esqueceu-senha">Esqueci minha senha</button>
+
+    </form>
+
+  </section>
+</app-conteiner>

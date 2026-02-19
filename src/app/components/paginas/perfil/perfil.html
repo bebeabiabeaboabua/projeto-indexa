@@ -1,0 +1,66 @@
+<app-conteiner>
+    <header>
+
+    <section class="cabecalho-link">
+    <img src="/assets/logo.png" alt="logo" class="logo">
+    </section>
+        <section>
+      <button class="botao-voltar" routerLink="/contatos">
+        <img src="/assets/arrow-left.png" alt="">
+        <span>Voltar</span>
+      </button>
+    </section>
+    <section class="cabecalho-contato">
+    <img src="/assets/perfil-contato.png" alt="" class="perfil">
+    </section>
+    <h1 class="titulo">
+      Perfil do contato
+    </h1>
+  </header>
+
+  <section class="conteiner">
+
+
+
+      @if (!contato) {
+    <p class="mensagem-erro">Contato não encontrado 😕</p>
+    <a routerLink="/contatos">Voltar</a>
+  } @else {
+
+        <div class="perfil">
+      <img src="/assets/africanbullfrog.png" alt="">
+      <h2>{{ contato.nome }}</h2>
+    </div>
+
+      <app-separador></app-separador>
+
+        <section class="info">
+        <div class="informacao">
+        <h3>Número</h3>
+        <p>{{ contato.telefone }}</p>
+        </div>
+
+        <div class="informacao">
+        <h3>Email</h3>
+        <p>{{ contato.email }}</p>
+        </div>
+
+        <div class="informacao">
+        <h3>Aniversário</h3>
+        <p>{{ contato.aniversario }}</p>
+        </div>
+
+        <div class="informacao">
+        <h3>Redes sociais</h3>
+        <p>{{ contato.redes }}</p>
+        </div>
+      </section>
+  }
+
+    <section class="botoes">
+      <button class="botao-excluir" type="button">Excluir contato</button>
+      <button type="submit" class="botao-editar">Editar</button>
+    </section>
+  </section>
+
+</app-conteiner>
